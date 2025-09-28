@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa Electricidad (PEVD) - Mapa Interactivo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-measure@3.1.0/dist/leaflet-measure.css" />
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Panel lateral -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h1><i class="fas fa-bolt"></i> Sistema Eléctrico</h1>
+        <button id="toggleSidebar" class="btn-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+      
+      <div class="sidebar-content">
+        <!-- Búsqueda -->
+        <div class="sidebar-section">
+          <h3><i class="fas fa-search"></i> Buscar</h3>
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar ubicación...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <!-- Capas -->
+        <div class="sidebar-section">
+          <h3><i class="fas fa-layer-group"></i> Capas</h3>
+          <div id="layersList" class="layers-list">
+            <!-- Las capas se agregarán dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Herramientas -->
+        <div class="sidebar-section">
+          <h3><i class="fas fa-tools"></i> Herramientas</h3>
+          <div class="tools-grid">
+            <button id="measureBtn" class="tool-btn" title="Medir distancias y áreas">
+              <i class="fas fa-ruler-combined"></i>
+              <span>Medir</span>
+            </button>
+            <button id="printBtn" class="tool-btn" title="Imprimir mapa">
+              <i class="fas fa-print"></i>
+              <span>Imprimir</span>
+            </button>
+            <button id="fullscreenBtn" class="tool-btn" title="Pantalla completa">
+              <i class="fas fa-expand"></i>
+              <span>Pantalla completa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Información del elemento seleccionado -->
+        <div class="sidebar-section">
+          <h3><i class="fas fa-info-circle"></i> Información</h3>
+          <div id="featureInfo" class="feature-info">
+            <p>Haz clic en un elemento del mapa para ver sus detalles.</p>
+          </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="sidebar-section stats-container">
+          <h3><i class="fas fa-chart-pie"></i> Estadísticas Generales</h3>
+          <div id="statsInfo" class="stats-info">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+              <div class="stat-content">
+                <div class="stat-value" id="totalElements">0</div>
+                <div class="stat-label">Elementos totales</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-subway"></i></div>
+              <div class="stat-content">
+                <div class="stat-value" id="subestaciones">0</div>
+                <div class="stat-label">Subestaciones</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+              <div class="stat-content">
+                <div class="stat-value" id="lineas">0</div>
+                <div class="stat-label">Líneas de transmisión</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-ruler-horizontal"></i></div>
+              <div class="stat-content">
+                <div class="stat-value" id="longitud">0 <span class="unit">km</span></div>
+                <div class="stat-label">Longitud total</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+              <div class="stat-content">
+                <div class="stat-value" id="cobertura">0%</div>
+                <div class="stat-label">Cobertura nacional</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="map-controls">
+          <button id="zoomInBtn" class="map-control-btn" title="Acercar"><i class="fas fa-plus"></i></button>
+          <button id="zoomOutBtn" class="map-control-btn" title="Alejar"><i class="fas fa-minus"></i></button>
+          <button id="locateBtn" class="map-control-btn" title="Mi ubicación"><i class="fas fa-location-arrow"></i></button>
+        </div>
+        <div class="map-coordinates">
+          <span id="mouseCoordinates">Lat: 0, Lng: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div id="map"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Leaflet.draw para herramientas de dibujo -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+  
+  <!-- Leaflet.Measure -->
+  <script src="https://unpkg.com/leaflet-measure@3.1.0/dist/leaflet-measure.js"></script>
+  
+  <!-- Leaflet.Locate -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.78.0/dist/L.Control.Locate.min.js"></script>
+  
+  <!-- Nuestro script principal -->
+  <script src="main.js"></script>
+</body>
+</html>
